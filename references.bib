@@ -1487,6 +1487,37 @@
                   where LLMs lack sufficient base capabilities.}
 }
 
+@ARTICLE{Choudhury-Search-tree-grounded-Explanations-Chess-2026,
+  title        = {Search-tree-grounded explanations for chess},
+  author       = {Choudhury, Ahmed Nesar Tahsin and Al Radi, Abdul Mohaimen and
+                  Tian, Yu and Khan, Md Mosaddek},
+  journaltitle = {arXiv [cs.CL]},
+  date         = {2026-11-26},
+  eprinttype   = {arXiv},
+  eprintclass  = {cs.CL},
+  abstract     = {Chess engines reliably identify strong moves but provide
+                  limited natural-language justification, whereas large language
+                  models (LLMs) communicate fluently but remain unreliable at
+                  chess search. We present TRACE-Chess, a training-free
+                  framework that separates search-based evidence discovery from
+                  explanation generation. Given a chess position, a chess engine
+                  constructs a search tree, which is augmented with
+                  human-plausible alternatives and reduced to a compact subgraph
+                  containing supporting and contrastive evidence. An LLM then
+                  transforms this evidence into an explanation through either
+                  recursive bottom-up aggregation or a lower-cost single-call
+                  approximation. We evaluate TRACE-Chess on a stratified
+                  benchmark of 100 Lichess puzzles using human assessment and
+                  LLM-as-a-judge evaluation. Relative to a position-only
+                  baseline, recursive generation improves aggregate human and
+                  LLM-as-a-judge scores by 6.6\% and 12\%, respectively. The
+                  single-call strategy achieves smaller gains but reduces token
+                  consumption by approximately 85\%. These results show that
+                  structured engine search evidence can improve the accuracy and
+                  overall quality of LLM-generated chess explanations without
+                  additional training.}
+}
+
 @ARTICLE{Xiao-Prompt-MII-Meta-LearningLLMs-2025,
   title        = {Prompt-{MII}: Meta-Learning Instruction Induction for {LLMs}},
   author       = {Xiao, Emily and Zeng, Yixiao and Chen, Ada and Li, Chin-Jou
