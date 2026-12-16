@@ -2031,6 +2031,40 @@
                   across many AI applications.}
 }
 
+@ARTICLE{Parfenova-Chess-ExplanationsFaithfulness-2026,
+  title        = {Do chess explanations reflect model decisions? Behavioral and
+                  token-level tests of {LLM} reasoning faithfulness},
+  author       = {Parfenova, Angelina},
+  journaltitle = {arXiv [cs.CL]},
+  date         = {2026-09-05},
+  eprinttype   = {arXiv},
+  eprintclass  = {cs.CL},
+  abstract     = {Large language models can produce fluent explanations for
+                  chess moves, but plausible language does not necessarily
+                  reflect the reasoning behind a decision. We study this
+                  question in chess, where the board state is fully observable,
+                  legal actions can be enumerated, and move quality can be
+                  evaluated independently. Across 200 Lichess endgame puzzles,
+                  we test explanations using move recoverability, decoder-side
+                  controls, and token-level scoring of legal candidate moves.
+                  Unmasked explanations make generated moves easy to recover,
+                  but this advantage drops sharply after explicit move hints are
+                  removed. Under strict masking, explanations provide only small
+                  and decoder-dependent gains over the board state alone.
+                  Token-level scoring shows that explanations can nevertheless
+                  alter move preferences: random but plausible explanations from
+                  other puzzles reduce the probability of the correct move,
+                  indicating that irrelevant reasoning text is not simply
+                  ignored. We also find that recognizable endgame motifs can
+                  make generated moves easier to recover without reliably
+                  improving move correctness. Together, these results show that
+                  linguistic plausibility, consistency with a generated action,
+                  and solution correctness are distinct properties. Fluent chess
+                  explanations can influence action preferences and support a
+                  coherent move narrative while providing only limited evidence
+                  of faithful reasoning.}
+}
+
 @ARTICLE{Agarwal-PerSim-Data-EfficientSimulators-2021,
   title        = {{PerSim}: Data-Efficient Offline Reinforcement Learning with
                   Heterogeneous Agents via Personalized Simulators},
