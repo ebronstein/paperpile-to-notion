@@ -1451,6 +1451,31 @@
   urldate      = {2026-10-19}
 }
 
+@ARTICLE{Xiao-Prompt-MII-Meta-LearningLLMs-2025,
+  title        = {Prompt-{MII}: Meta-Learning Instruction Induction for {LLMs}},
+  author       = {Xiao, Emily and Zeng, Yixiao and Chen, Ada and Li, Chin-Jou
+                  and Bertsch, Amanda and Neubig, Graham},
+  journaltitle = {arXiv [cs.CL]},
+  date         = {2025-10-19},
+  eprinttype   = {arXiv},
+  eprintclass  = {cs.CL},
+  abstract     = {A popular method to adapt large language models (LLMs) to new
+                  tasks is in-context learning (ICL), which is effective but
+                  incurs high inference costs as context length grows. In this
+                  paper we propose a method to perform instruction induction,
+                  where we take training examples and reduce them to a compact
+                  but descriptive prompt that can achieve performance comparable
+                  to ICL over the full training set. Specifically, we propose
+                  PROMPT-MII, a reinforcement learning (RL) based framework to
+                  meta-learn an instruction induction model that can generate
+                  compact instructions on the fly for an arbitrary new dataset.
+                  We train on over 3,000 diverse classification datasets from
+                  the HuggingFace hub, and evaluate on 90 unseen tasks.
+                  PROMPT-MII improves downstream model quality by 4-9 F1 points
+                  (10-20\% relative), matching ICL performance while requiring
+                  3-13x fewer tokens.}
+}
+
 @ARTICLE{Singhal-RLPE-TeachingLearning-2026,
   title        = {{RLPE}: Teaching {LLMs} to prompt with reinforcement learning},
   author       = {Singhal, Rahul and Maamari, Karime and Tambwekar, Pradyumna},
