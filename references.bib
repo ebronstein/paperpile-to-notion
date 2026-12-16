@@ -1502,6 +1502,307 @@
   urldate      = {2026-12-16}
 }
 
+@ARTICLE{Lin-CPPO-AcceleratingModels-2025,
+  title        = {{CPPO}: Accelerating the training of Group Relative Policy
+                  Optimization-based reasoning models},
+  author       = {Lin, Zhihang and Lin, Mingbao and Xie, Yuan and Ji, Rongrong},
+  journaltitle = {arXiv [cs.AI]},
+  date         = {2025-03-28},
+  eprinttype   = {arXiv},
+  eprintclass  = {cs.AI},
+  abstract     = {This paper introduces Completion Pruning Policy Optimization
+                  (CPPO) to accelerate the training of reasoning models based on
+                  Group Relative Policy Optimization (GRPO). GRPO, while
+                  effective, incurs high training costs due to the need to
+                  sample multiple completions for each question. Our experiment
+                  and theoretical analysis reveal that the number of completions
+                  impacts model accuracy yet increases training time
+                  multiplicatively, and not all completions contribute equally
+                  to policy training -- their contribution depends on their
+                  relative advantage. To address these issues, we propose CPPO,
+                  which prunes completions with low absolute advantages,
+                  significantly reducing the number needed for gradient
+                  calculation and updates. Additionally, we introduce a dynamic
+                  completion allocation strategy to maximize GPU utilization by
+                  incorporating additional questions, further enhancing training
+                  efficiency. Experiments show that CPPO achieves up to
+                  $7.98\times$ speedup on GSM8K and $3.48\times$ on Math while
+                  preserving or even enhancing the accuracy compared to the
+                  original GRPO. We release our code at
+                  \href{https://github.com/lzhxmu/CPPO}{https://github.com/lzhxmu/CPPO}.}
+}
+
+@ARTICLE{Zhu-Unbiased-DynamicOptimization-2026,
+  title        = {Unbiased dynamic pruning for efficient group-based policy
+                  optimization},
+  author       = {Zhu, Haodong and Ren, Yangyang and Li, Yanjing and Lin,
+                  Mingbao and Yang, Linlin and Liu, Xuhui and Zhen, Xiantong and
+                  Liu, Haiguang and Zhang, Baochang},
+  journaltitle = {arXiv [cs.LG]},
+  date         = {2026-03-04},
+  eprinttype   = {arXiv},
+  eprintclass  = {cs.LG},
+  abstract     = {Group Relative Policy Optimization (GRPO) effectively scales
+                  LLM reasoning but incurs prohibitive computational costs due
+                  to its extensive group-based sampling requirement. While
+                  recent selective data utilization methods can mitigate this
+                  overhead, they could induce estimation bias by altering the
+                  underlying sampling distribution, compromising theoretical
+                  rigor and convergence behavior. To address this limitation, we
+                  propose Dynamic Pruning Policy Optimization (DPPO), a
+                  framework that enables dynamic pruning while preserving
+                  unbiased gradient estimation through importance sampling-based
+                  correction. By incorporating mathematically derived rescaling
+                  factors, DPPO significantly accelerates GRPO training without
+                  altering the optimization objective of the full-batch
+                  baseline. Furthermore, to mitigate the data sparsity induced
+                  by pruning, we introduce Dense Prompt Packing, a window-based
+                  greedy strategy that maximizes valid token density and
+                  hardware utilization. Extensive experiments demonstrate that
+                  DPPO consistently accelerates training across diverse models
+                  and benchmarks. For instance, on Qwen3-4B trained on MATH,
+                  DPPO achieves 2.37$\times$ training speedup and outperforms
+                  GRPO by 3.36\% in average accuracy across six mathematical
+                  reasoning benchmarks.}
+}
+
+@ARTICLE{Huang-Effective-ReinforcementModels-2025,
+  title        = {Effective reinforcement learning for reasoning in language
+                  models},
+  author       = {Huang, Lianghuan and Li, Shuo and Anupam, Sagnik and Lee,
+                  Insup and Bastani, Osbert},
+  journaltitle = {arXiv [cs.AI]},
+  date         = {2025-05-22},
+  eprinttype   = {arXiv},
+  eprintclass  = {cs.AI},
+  abstract     = {Reinforcement learning (RL) has emerged as a promising
+                  strategy for improving the reasoning capabilities of language
+                  models (LMs) in domains such as mathematics and coding.
+                  However, most modern RL algorithms were designed to target
+                  robotics applications, which differ significantly from LM
+                  reasoning. We analyze RL algorithm design decisions for LM
+                  reasoning, for both accuracy and computational efficiency,
+                  focusing on relatively small models due to computational
+                  constraints. Our findings are: (i) on-policy RL significantly
+                  outperforms supervised fine-tuning (SFT), (ii) PPO-based
+                  off-policy updates increase accuracy instead of reduce
+                  variance, and (iii) removing KL divergence can lead to more
+                  concise generations and higher accuracy. Furthermore, we find
+                  that a key bottleneck to computational efficiency is that the
+                  optimal batch sizes for inference and backpropagation are
+                  different. We propose a novel algorithm, DASH, that performs
+                  preemptive sampling (i.e., sample a large batch and accumulate
+                  gradient updates in small increments), and gradient filtering
+                  (i.e., drop samples with small advantage estimates). We show
+                  that DASH reduces training time by 83\% compared to a standard
+                  implementation of GRPO without sacrificing accuracy. Our
+                  findings provide valuable insights on designing effective RL
+                  algorithms for LM reasoning.}
+}
+
+@ARTICLE{Xu-Not-RolloutsLearning-2025,
+  title        = {Not all rollouts are useful: Down-sampling rollouts in {LLM}
+                  reinforcement learning},
+  author       = {Xu, Yixuan Even and Savani, Yash and Fang, Fei and Zico
+                  Kolter, J},
+  journaltitle = {arXiv [cs.LG]},
+  date         = {2025-04-18},
+  eprinttype   = {arXiv},
+  eprintclass  = {cs.LG},
+  abstract     = {Reinforcement learning with verifiable rewards (RLVR) has
+                  emerged as the leading approach for enhancing reasoning
+                  capabilities in large language models. However, it faces a
+                  fundamental compute and memory asymmetry: rollout generation
+                  is embarrassingly parallel and memory-light, whereas policy
+                  updates are communication-heavy and memory-intensive. To
+                  address this, we introduce PODS (Policy Optimization with
+                  Down-Sampling), which decouples rollout generation from policy
+                  updates by training only on a strategically selected subset of
+                  rollouts, maintaining learning quality while dramatically
+                  reducing update costs. We propose a principled subset
+                  selection criterion, max-variance down-sampling, that
+                  maximizes reward diversity, and provide an efficient $O(n\log
+                  n)$ implementation. Empirically, Group Relative Policy
+                  Optimization (GRPO) with PODS achieves the peak test accuracy
+                  of vanilla GRPO at least $\mathbf{1.7\times}$ faster across
+                  the different reasoning benchmarks and hardware configurations
+                  we tested.}
+}
+
+@ARTICLE{Yang-Learn-GapGRPO-2026,
+  title        = {Learn from the gap: Differential-aware advantage pruning with
+                  adaptive rollout sampling for {GRPO}},
+  author       = {Yang, Jiahua and Yang, Zhiwei and Zhang, Xianpeng and Chen,
+                  Dongyu and Chen, Xing and Su, Tianhuang and Lu, Haonan and
+                  Guan, Quanlong and Tang, Kai and Wang, Chuangchuang},
+  journaltitle = {arXiv [cs.AI]},
+  date         = {2026-09-29},
+  eprinttype   = {arXiv},
+  eprintclass  = {cs.AI},
+  abstract     = {Recently, Group Relative Policy Optimization (GRPO) and its
+                  variants have been developed for policy optimization and
+                  demonstrated notable performance gains. However, these methods
+                  usually incur substantial computational overhead due to
+                  per-question multi-rollout sampling and repeated per-token
+                  probability evaluation across rollouts. Furthermore,
+                  low-information or highly homogeneous trajectories can degrade
+                  downstream learning signal efficiency, hindering model
+                  optimization and limiting final performance. To address these
+                  issues, we propose FastRL, a novel plug-and-play reinforcement
+                  learning framework that simultaneously improves training
+                  efficiency and the effectiveness of policy learning.
+                  Specifically, 1) We introduce an advantage-aware pruning
+                  strategy to selectively preserve high-advantage trajectories
+                  while maximizing inter-trajectory gradient diversity. 2) Then,
+                  we design an adaptive rollout sampling mechanism to
+                  dynamically adjust the sampling scale across different
+                  training stages based on historical pruning distributions,
+                  balancing exploration adequacy and computational efficiency.
+                  Experiments demonstrate that FastRL can be seamlessly
+                  integrated into GRPO, DAPO, and GSPO variants, achieving an
+                  average 2.07$\times$ training speedup on Geometry3K and
+                  GeoQA8K-R1V, along with an approximately 1.64\% improvement in
+                  average accuracy on visual reasoning benchmarks. Source codes
+                  will be available at https://github.com/Nicozwy/FastRL.}
+}
+
+@ARTICLE{Deng-GRPODropout-LessRollouts-2026,
+  title        = {{GRPODropout}: Less is more for online reinforcement learning
+                  rollouts},
+  author       = {Deng, Hexuan and Yan, Zihao and Liu, Xuebo and Nie, Shuo and
+                  Wang, Yue and Wang, Chen and Zhang, Zhaohua and Jiang, Tianwen
+                  and Xiao, Qiuyong and Zhang, Jihong and Zhang, Min},
+  journaltitle = {arXiv [cs.LG]},
+  date         = {2026-10-08},
+  eprinttype   = {arXiv},
+  eprintclass  = {cs.LG},
+  abstract     = {Reinforcement learning (RL) methods such as GRPO substantially
+                  improve large language model reasoning but often suffer from
+                  policy entropy collapse: the loss of sampling diversity
+                  weakens exploration and limits further improvement. Existing
+                  methods address this issue either through algorithm-level
+                  interventions, such as reward modification and entropy/KL
+                  regularization, or through token-level reweighting. We
+                  investigate a complementary perspective: entropy collapse can
+                  also be mitigated by changing which generated rollouts
+                  contribute to policy updates. Under the same sampling budget,
+                  not all rollouts contribute positively to an update, and
+                  selectively excluding some can improve learning. To address
+                  this, we propose GRPODropout: before the standard update, we
+                  use a simple strategy that selectively removes a small number
+                  of high-probability positive-advantage rollouts and recenters
+                  the retained advantages. To motivate this design, we develop a
+                  rollout-level theoretical analysis that guides method design
+                  and threshold selection. The method changes only rollout
+                  usage, and adds negligible computational overhead. Experiments
+                  show higher accuracy than original GRPO and higher actor
+                  entropy while using fewer rollout samples for updates,
+                  illustrating "less is more." This work provides insight into
+                  RL rollout usage: removing some rollouts can improve
+                  performance. Code is available at
+                  https://github.com/hexuandeng/GRPODropout/.}
+}
+
+@ARTICLE{Xiong-Minimalist-ApproachReinforce-2025,
+  title        = {A minimalist approach to {LLM} reasoning: From rejection
+                  sampling to reinforce},
+  author       = {Xiong, Wei and Yao, Jiarui and Xu, Yuhui and Pang, Bo and
+                  Wang, Lei and Sahoo, Doyen and Li, Junnan and Jiang, Nan and
+                  Zhang, Tong and Xiong, Caiming and Dong, Hanze},
+  journaltitle = {arXiv [cs.LG]},
+  date         = {2025-04-15},
+  eprinttype   = {arXiv},
+  eprintclass  = {cs.LG},
+  abstract     = {Reinforcement learning (RL) has become a prevailing approach
+                  for fine-tuning large language models (LLMs) on complex
+                  reasoning tasks. Among recent methods, GRPO stands out for its
+                  empirical success in training models such as DeepSeek-R1, yet
+                  the sources of its effectiveness remain poorly understood. In
+                  this work, we revisit GRPO from a reinforce-like algorithm
+                  perspective and analyze its core components. Surprisingly, we
+                  find that a simple rejection sampling baseline, RAFT, which
+                  trains only on positively rewarded samples, yields competitive
+                  performance than GRPO and PPO. Our ablation studies reveal
+                  that GRPO's main advantage arises from discarding prompts with
+                  entirely incorrect responses, rather than from its reward
+                  normalization. Motivated by this insight, we propose
+                  Reinforce-Rej, a minimal extension of policy gradient that
+                  filters both entirely incorrect and entirely correct samples.
+                  Reinforce-Rej improves KL efficiency and stability, serving as
+                  a lightweight yet effective alternative to more complex RL
+                  algorithms. We advocate RAFT as a robust and interpretable
+                  baseline, and suggest that future advances should focus on
+                  more principled designs for incorporating negative samples,
+                  rather than relying on them indiscriminately. Our findings
+                  provide guidance for future work in reward-based LLM
+                  post-training.}
+}
+
+@ARTICLE{Cusumano-Towner-Robust-AutonomySelf-play-20251,
+  title        = {Robust autonomy emerges from self-play},
+  author       = {Cusumano-Towner, Marco and Hafner, David and Hertzberg, Alex
+                  and Huval, Brody and Petrenko, Aleksei and Vinitsky, Eugene
+                  and Wijmans, Erik and Killian, Taylor and Bowers, Stuart and
+                  Sener, Ozan and Krähenbühl, Philipp and Koltun, Vladlen},
+  journaltitle = {arXiv [cs.LG]},
+  date         = {2025-02-05},
+  eprinttype   = {arXiv},
+  eprintclass  = {cs.LG},
+  abstract     = {Self-play has powered breakthroughs in two-player and
+                  multi-player games. Here we show that self-play is a
+                  surprisingly effective strategy in another domain. We show
+                  that robust and naturalistic driving emerges entirely from
+                  self-play in simulation at unprecedented scale --
+                  1.6~billion~km of driving. This is enabled by Gigaflow, a
+                  batched simulator that can synthesize and train on 42 years of
+                  subjective driving experience per hour on a single 8-GPU node.
+                  The resulting policy achieves state-of-the-art performance on
+                  three independent autonomous driving benchmarks. The policy
+                  outperforms the prior state of the art when tested on recorded
+                  real-world scenarios, amidst human drivers, without ever
+                  seeing human data during training. The policy is realistic
+                  when assessed against human references and achieves
+                  unprecedented robustness, averaging 17.5 years of continuous
+                  driving between incidents in simulation.}
+}
+
+@ARTICLE{Sokota-Scalable-Decision-makingInformation-2026,
+  title        = {Scalable decision-making for games of imperfect information},
+  author       = {Sokota, Samuel and Vinitsky, Eugene and Hu, Hengyuan and Fan,
+                  Zhiyuan and Kolter, J Zico and Farina, Gabriele},
+  journaltitle = {Nature},
+  publisher    = {Springer Science and Business Media LLC},
+  volume       = {658},
+  issue        = {8134},
+  pages        = {55--59},
+  date         = {2026-10},
+  abstract     = {Real-world decision-making generally involves hidden
+                  information, that is, information that is unknown to one agent
+                  but possessed by another. Unfortunately, the presence of large
+                  amounts of hidden information renders established
+                  reinforcement learning and search approaches ineffective. Even
+                  with multimillion-dollar industrial research efforts1,
+                  top-human-level play at Stratego-a board wargame with hidden
+                  information on a massive scale-has remained beyond the reach
+                  of artificial intelligence (AI). Here we introduce Ataraxos,
+                  an AI for Stratego based on general techniques that we
+                  developed for both self-play reinforcement learning and
+                  test-time search under hidden information. Ataraxos defeated
+                  the most decorated human Stratego player of all time by a
+                  large margin-achieving, to our knowledge, the first superhuman
+                  result in the game's history-while consuming orders of
+                  magnitude less compute and data than previous efforts. Using
+                  the same techniques, we built a superhuman AI for Barrage
+                  Stratego and state-of-the-art AIs for Hanabi and dou dizhu,
+                  all with low cost and high sample efficiency. The success of
+                  this approach across adversarial, cooperative and team games
+                  establishes a design pattern for reinforcement learning and
+                  search that is effective under large amounts of hidden
+                  information, a longstanding desideratum of the field of
+                  strategic decision-making.},
+  language     = {en}
+}
+
 @ARTICLE{Agarwal-PerSim-Data-EfficientSimulators-2021,
   title        = {{PerSim}: Data-Efficient Offline Reinforcement Learning with
                   Heterogeneous Agents via Personalized Simulators},
