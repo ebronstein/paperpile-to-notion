@@ -1523,6 +1523,39 @@
                   tutors teaching real students.}
 }
 
+@ARTICLE{Cetin-Reinforcement-LearningScaling-2025,
+  title        = {Reinforcement learning teachers of test time scaling},
+  author       = {Cetin, Edoardo and Zhao, Tianyu and Tang, Yujin},
+  journaltitle = {arXiv [cs.LG]},
+  date         = {2025-06-10},
+  eprinttype   = {arXiv},
+  eprintclass  = {cs.LG},
+  abstract     = {Training reasoning language models (LMs) with reinforcement
+                  learning (RL) for one-hot correctness inherently relies on the
+                  LM being able to explore and solve its task with some chance
+                  at initialization. Furthermore, a key use case of reasoning
+                  LMs is to act as teachers for distilling new students and
+                  cold-starting future RL iterations rather than being deployed
+                  themselves. From these considerations, we introduce a new
+                  framework that avoids RL's exploration challenge by training a
+                  new class of Reinforcement-Learned Teachers (RLTs) focused on
+                  yielding the most effective downstream distillation. RLTs are
+                  prompted with both the question and solution to each problem,
+                  and tasked to simply "connect-the-dots" with detailed
+                  explanations tailored for their students. We train RLTs with
+                  dense rewards obtained by feeding each explanation to the
+                  student and testing its understanding of the problem's
+                  solution. In practice, the raw outputs of a 7B RLT provide
+                  higher final performance on competition and graduate-level
+                  tasks than existing distillation and cold-starting pipelines
+                  that collect and postprocess the reasoning traces of orders of
+                  magnitude larger LMs. Furthermore, RLTs maintain their
+                  effectiveness when training larger students and when applied
+                  zero-shot to out-of-distribution tasks, unlocking new levels
+                  of efficiency and re-usability for the RL reasoning framework.
+                  Code available at: https://github.com/SakanaAI/RLT}
+}
+
 @ONLINE{Kotha-Suhas-Kotha-Other,
   title    = {Suhas Kotha},
   author   = {Kotha, Suhas},
