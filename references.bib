@@ -1738,34 +1738,6 @@
                   post-training.}
 }
 
-@ARTICLE{Cusumano-Towner-Robust-AutonomySelf-play-20251,
-  title        = {Robust autonomy emerges from self-play},
-  author       = {Cusumano-Towner, Marco and Hafner, David and Hertzberg, Alex
-                  and Huval, Brody and Petrenko, Aleksei and Vinitsky, Eugene
-                  and Wijmans, Erik and Killian, Taylor and Bowers, Stuart and
-                  Sener, Ozan and Krähenbühl, Philipp and Koltun, Vladlen},
-  journaltitle = {arXiv [cs.LG]},
-  date         = {2025-02-05},
-  eprinttype   = {arXiv},
-  eprintclass  = {cs.LG},
-  abstract     = {Self-play has powered breakthroughs in two-player and
-                  multi-player games. Here we show that self-play is a
-                  surprisingly effective strategy in another domain. We show
-                  that robust and naturalistic driving emerges entirely from
-                  self-play in simulation at unprecedented scale --
-                  1.6~billion~km of driving. This is enabled by Gigaflow, a
-                  batched simulator that can synthesize and train on 42 years of
-                  subjective driving experience per hour on a single 8-GPU node.
-                  The resulting policy achieves state-of-the-art performance on
-                  three independent autonomous driving benchmarks. The policy
-                  outperforms the prior state of the art when tested on recorded
-                  real-world scenarios, amidst human drivers, without ever
-                  seeing human data during training. The policy is realistic
-                  when assessed against human references and achieves
-                  unprecedented robustness, averaging 17.5 years of continuous
-                  driving between incidents in simulation.}
-}
-
 @ARTICLE{Sokota-Scalable-Decision-makingInformation-2026,
   title        = {Scalable decision-making for games of imperfect information},
   author       = {Sokota, Samuel and Vinitsky, Eugene and Hu, Hengyuan and Fan,
@@ -1866,6 +1838,35 @@
                   direct imitation. We present a principled framework and the
                   result: expert systems become a categorically new source of
                   reasoning teachers for foundation models.}
+}
+
+@ARTICLE{Chen-Learning-CoachLearning-2026,
+  title        = {Learning to Coach for experiential learning},
+  author       = {Chen, Guanheng and Ye, Tianzhu and Dong, Li and Wu, Xun and
+                  Huang, Shaohan and Wei, Furu},
+  journaltitle = {arXiv [cs.CL]},
+  date         = {2026-09-14},
+  eprinttype   = {arXiv},
+  eprintclass  = {cs.CL},
+  abstract     = {Language models can learn from experience, but raw solution
+                  trajectories are often too long and noisy to provide effective
+                  guidance. In this work, we propose Learning to Coach (L2C), a
+                  framework that trains a dedicated LLM-as-a-Coach to extract
+                  actionable experiential knowledge from an actor model's
+                  previous trajectory. The actor remains frozen, while the
+                  LLM-as-a-Coach is trained to maximize a reward given by the
+                  correctness of the actor's guided response. We study two such
+                  rewards: a same-instance reward, which improves subsequent
+                  responses on the original problem, and a cross-instance
+                  reward, which elicits knowledge that transfers to other
+                  instances. Across mathematical reasoning and interactive
+                  text-games, L2C consistently outperforms self-refinement and
+                  an untrained LLM-as-a-Coach. Running experiential learning for
+                  more iterations further improves accuracy and uses additional
+                  inference compute more effectively than enlarging the actor's
+                  decoding budget. The trained LLM-as-a-Coach also transfers to
+                  out-of-distribution tasks and adapts its guidance to the
+                  specific actor it coaches.}
 }
 
 @ARTICLE{Agarwal-PerSim-Data-EfficientSimulators-2021,
